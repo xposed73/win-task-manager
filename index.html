@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Windows Task Manager</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<header class="app-header">
+		<h1>Windows Task Manager</h1>
+		<div class="header-actions">
+			<input id="searchInput" type="text" placeholder="Search processes..." />
+			<button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+		</div>
+	</header>
+
+	<nav class="tabs">
+		<button class="tab active" data-tab="processes">Processes</button>
+		<button class="tab" data-tab="services">Services</button>
+		<div class="tabs-spacer"></div>
+		<div class="last-refresh">Last refresh: <span id="lastRefresh">—</span></div>
+	</nav>
+
+	<main>
+		<section id="processes" class="tab-content active">
+			<div class="summary-row">
+				<div><strong>Processes:</strong> <span id="processCount">0</span></div>
+			</div>
+			<div id="processLoading" class="loading hidden">Loading processes…</div>
+			<div class="table-wrapper">
+				<table>
+					<thead>
+						<tr>
+							<th class="sortable" data-key="imageName">Process Name <span class="sort-indicator"></span></th>
+							<th class="sortable" data-key="pid">PID <span class="sort-indicator"></span></th>
+							<th class="sortable" data-key="sessionName">Session Name <span class="sort-indicator"></span></th>
+							<th class="sortable" data-key="memUsage">Memory Usage <span class="sort-indicator"></span></th>
+							<th>Action</th>
+						</tr>
+					</thead>
+					<tbody id="processTableBody"></tbody>
+				</table>
+			</div>
+			<div id="processEmpty" class="empty hidden">No processes match your search.</div>
+		</section>
+
+		<section id="services" class="tab-content">
+			<div class="summary-row">
+				<div class="row-left">
+					<strong>Services:</strong> <span id="serviceCount">0</span>
+				</div>
+				<div class="row-right">
+					<label for="serviceFilter" class="label">Filter</label>
+					<select id="serviceFilter">
+						<option value="all">All</option>
+						<option value="running">Running</option>
+						<option value="stopped">Stopped</option>
+					</select>
+				</div>
+			</div>
+			<div id="serviceLoading" class="loading hidden">Loading services…</div>
+			<div class="table-wrapper">
+				<table>
+					<thead>
+						<tr>
+							<th class="sortable" data-key="name">Service Name <span class="sort-indicator"></span></th>
+							<th class="sortable" data-key="status">Status <span class="sort-indicator"></span></th>
+							<th>Action</th>
+						</tr>
+					</thead>
+					<tbody id="serviceTableBody"></tbody>
+				</table>
+			</div>
+			<div id="serviceEmpty" class="empty hidden">No services for the selected filter.</div>
+			<p class="hint">Service operations may require Administrator privileges.</p>
+		</section>
+	</main>
+
+	<script src="renderer.js"></script>
+</body>
+</html>

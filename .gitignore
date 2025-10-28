@@ -1,0 +1,44 @@
+# Node
+node_modules/
+.npm/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.*
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Tests / Coverage
+coverage/
+.jest-cache/
+.jest/
+
+# Build outputs
+/dist/
+/out/
+/build/
+win-unpacked/
+**/*.map
+
+# Electron-builder artifacts
+/*.exe
+/*.msi
+/*.AppImage
+/*.dmg
+/*.zip
+/*.7z
+/*.blockmap
+
+# Cache
+.cache/
